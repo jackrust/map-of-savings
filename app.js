@@ -647,6 +647,9 @@ let state = loadState();
   }
 
   function openDialog(goalId = null) {
+    if (typeof goalId !== "string") {
+      goalId = null;
+    }
     editingGoalId = goalId;
     const dialogTitle = $("dialog-title");
     const confirmBtn = $("create-goal");
@@ -714,7 +717,7 @@ let state = loadState();
 
     if (!name || !(amount > 0)) return;
 
-    if (editingGoalId) {
+    if (editingGoalId && typeof editingGoalId === "string") {
       let oldTier = null;
       let goal = null;
       for (const t of state.tiers) {
@@ -734,29 +737,36 @@ let state = loadState();
         goal.amount = amount;
         if (oldTier && tierId !== oldTier.id) {
           if (tierId === "__new") {
-            addTier();
-            state.tiers[state.tiers.length - 1].goals.push(goal);
+            state.tiers.push({ id: uid(), goals: [goal] });
           } else {
-            state.tiers.find(t => t.id === tierId)?.goals.push(goal);
+            const targetTier = state.tiers.find(t => t.id === tierId);
+            if (targetTier) {
+              targetTier.goals.push(goal);
+            }
           }
           state.tiers = state.tiers.filter((t, i) => t.goals.length || i === 0);
         }
       }
       editingGoalId = null;
     } else {
+      // Adding a new goal
+      const newGoal = {
+        id: uid(),
+        name,
+        amount
+      };
+
       if (tierId === "__new") {
-        addTier();
-        state.tiers[state.tiers.length - 1].goals.push({
-          id: uid(),
-          name,
-          amount
-        });
+        state.tiers.push({ id: uid(), goals: [newGoal] });
       } else {
-        state.tiers.find(t => t.id === tierId)?.goals.push({
-          id: uid(),
-          name,
-          amount
-        });
+        let targetTier = state.tiers.find(t => t.id === tierId);
+        if (!targetTier) {
+          if (!state.tiers.length) {
+            state.tiers.push({ id: uid(), goals: [] });
+          }
+          targetTier = state.tiers[0];
+        }
+        targetTier.goals.push(newGoal);
       }
     }
 
@@ -826,7 +836,7 @@ let state = loadState();
   });
 
   // Add goal and tier buttons
-  $("add-goal").addEventListener("click", openDialog);
+  $("add-goal").addEventListener("click", () => openDialog());
   $("add-tier").addEventListener("click", addTier);
 
   // Drag and drop goal to bottom drop zone to create a new tier
@@ -847,8 +857,23 @@ let state = loadState();
     const id = e.dataTransfer.getData("text/plain");
     if (!id) return;
 
-    addTier();
-    moveGoal(id, state.tiers[state.tiers.length - 1].id);
+    let goal = null;
+    for (const t of state.tiers) {
+      const i = t.goals.findIndex(g => g.id === id);
+      if (i >= 0) {
+        goal = t.goals.splice(i, 1)[0];
+        break;
+      }
+    }
+
+    if (goal) {
+      state.tiers.push({
+        id: uid(),
+        goals: [goal]
+      });
+      state.tiers = state.tiers.filter((t, i) => t.goals.length || i === 0);
+      commit();
+    }
   });
 
   // Reset to default example data
