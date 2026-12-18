@@ -1,0 +1,1388 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --paper: #f2ecdf;
+  --paper2: #f8f4eb;
+  --ink: #272923;
+  --muted: #817c70;
+  --line: #d9d0c0;
+  --rust: #a64e35;
+  --rust-dark: #813d2c;
+  --blue: #477f91;
+  --blue-light: #8db7c0;
+  --blue-pale: #d8e7e5;
+  --deep-blue: #143d6b;
+  --deep-blue-dark: #09223d;
+  --deep-blue-light: #2864a6;
+  --deep-blue-glow: rgba(20, 61, 107, 0.22);
+  --dry: #b7a998;
+  --white: #fffdf8;
+  --shadow: 0 12px 35px rgba(57, 45, 29, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  background-image: radial-gradient(rgba(120, 99, 68, 0.10) 0.65px, transparent 0.65px);
+  background-size: 8px 8px;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* TOP NAVIGATION & HEADER */
+.topbar {
+  max-width: 1240px;
+  margin: auto;
+  padding: 30px 34px 24px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--rust);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transform: rotate(-24deg);
+}
+
+.brand-mark span {
+  height: 17px;
+  width: 3px;
+  background: var(--blue);
+  border-radius: 4px;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 24px;
+}
+
+.heading {
+  flex: 1;
+}
+
+.eyebrow, .section-kicker, .landscape-label, .map-footer > span {
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+h1 {
+  font: 600 25px 'Playfair Display', serif;
+  margin: 4px 0 0;
+  letter-spacing: -0.3px;
+}
+
+.period-control {
+  display: flex;
+  padding: 4px;
+  background: #e9e1d3;
+  border: 1px solid #d8cebd;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.period-control button {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #716b60;
+  transition: all 0.15s ease;
+}
+
+.period-control button.active {
+  background: var(--rust);
+  color: #fffaf1;
+  box-shadow: 0 2px 5px rgba(138, 68, 44, 0.25);
+}
+
+/* MAIN CONTAINER & PANELS */
+main {
+  max-width: 1172px;
+  margin: 0 auto;
+  padding: 25px 28px 55px;
+}
+
+.panel {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px 14px;
+  box-shadow: var(--shadow);
+}
+
+.section-number {
+  color: var(--rust);
+  margin-right: 9px;
+}
+
+/* ASSUMPTIONS PANEL (SECTION 01) */
+.assumptions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 19px 0 16px;
+}
+
+.money-input {
+  display: block;
+  min-width: 0;
+}
+
+.input-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.input-label-row > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input-symbol {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.mountain-symbol {
+  color: #436d5a;
+  letter-spacing: -2px;
+  font-size: 12px;
+}
+
+.dam-symbol {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.horizon-symbol {
+  font-size: 13px;
+}
+
+.money-input small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.input-wrap {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fffdf8;
+  border: 1px solid #d8cebd;
+  border-radius: 5px;
+  padding: 0 10px;
+  color: var(--rust);
+  font: 500 13px 'DM Mono', monospace;
+  transition: border-color 0.15s, outline 0.15s;
+}
+
+.input-wrap:focus-within {
+  outline: 2px solid rgba(166, 78, 53, 0.25);
+  border-color: var(--rust);
+}
+
+.input-wrap input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: 500 14px 'DM Mono', monospace;
+}
+
+.years-wrap span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cashflow-line {
+  border-top: 1px solid #e5ddcf;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cashflow-line strong {
+  color: var(--ink);
+  font: 500 12px 'DM Mono', monospace;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.dot.blue {
+  background: var(--blue);
+}
+
+.cashflow-right {
+  white-space: nowrap;
+}
+
+.cashflow-deficit {
+  color: var(--rust) !important;
+  font-weight: 600;
+}
+
+/* SECTION 02: MAP INTRO */
+.map-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 31px 4px 18px;
+}
+
+.map-intro h2 {
+  font: 500 25px 'Playfair Display', serif;
+  margin: 7px 0 5px;
+}
+
+.map-intro p {
+  max-width: 600px;
+  color: #777164;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.map-key {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.map-key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-key i {
+  width: 15px;
+  height: 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.key-water {
+  background: var(--blue);
+}
+
+.key-dry {
+  background: var(--dry);
+}
+
+/* DEEP BLUE GOAL REACHED INDICATOR */
+.key-full {
+  height: 10px !important;
+  width: 10px !important;
+  background: var(--deep-blue) !important;
+  border: 2px solid var(--deep-blue-light) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 5px var(--deep-blue-glow);
+}
+
+/* THE MAP SHELL & LANDSCAPE */
+.map-shell {
+  background: #eae3d5;
+  border: 1px solid #d8cebd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.map-landscape {
+  position: relative;
+  min-height: 980px;
+  padding: 48px 6% 35px;
+  background-color: #eee8db;
+  background-image:
+    radial-gradient(ellipse at 14% 18%, rgba(151, 142, 113, 0.10) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 80% 65%, rgba(151, 142, 113, 0.11) 0 1px, transparent 2px),
+    linear-gradient(90deg, transparent 0 49.85%, rgba(161, 147, 119, 0.08) 50%, transparent 50.15%);
+  background-size: 37px 41px, 51px 47px, 100% 100%;
+}
+
+/* MAP LANDSCAPE SURFACE */
+
+.map-landscape:before {
+  left: 1%;
+  top: 30%;
+}
+
+.map-landscape:after {
+  right: 1%;
+  bottom: 12%;
+  transform: rotate(180deg);
+}
+
+/* LANDSCAPE CALLOUTS: SOURCES AT THE TOP */
+.landscape-source {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(248, 244, 235, 0.88);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(216, 206, 189, 0.7);
+  box-shadow: 0 4px 12px rgba(57, 45, 29, 0.05);
+}
+
+.source-income {
+  top: 22px;
+  left: 5%;
+}
+
+.source-dam {
+  top: 22px;
+  right: 5%;
+  text-align: right;
+}
+
+.source-tag {
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.source-name {
+  font: 600 13px 'Playfair Display', serif;
+  color: var(--ink);
+}
+
+.source-income strong,
+.source-dam strong {
+  font: 500 13px 'DM Mono', monospace;
+  color: var(--blue);
+}
+
+.source-sub {
+  font: 500 9px 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+/* SVG RIVER ART (TOLKIEN HAND-DRAWN RIVERS) */
+.river-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.river-seg {
+  color: #ebdcc8; /* Dry parchment riverbed when unfunded */
+  transition: color 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.river-seg.river-active {
+  color: #458296; /* Flowing mountain water */
+}
+
+.river-seg.river-complete {
+  color: var(--deep-blue); /* Fully funded Deep Blue */
+}
+
+.river-channel-water {
+  transition: fill 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* EXPENSES OUTFLOW CARD (PLACED ALONGSIDE THE OUTFLOW RIVER) */
+.expense-branch.panel {
+  position: absolute;
+  right: 4%;
+  top: 290px;
+  z-index: 4;
+  width: 255px;
+  padding: 14px 16px;
+  background: rgba(248, 244, 235, 0.95);
+  border: 1px solid #c8bcab;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(57, 45, 29, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.expense-branch-header {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #d9cfbe;
+  padding-bottom: 6px;
+}
+
+.branch-tag {
+  display: block;
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  color: var(--rust);
+}
+
+.sea-title {
+  margin: 2px 0 0;
+  font: 600 13px 'Playfair Display', serif;
+  color: var(--ink);
+}
+
+.expenses-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.expenses-title small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.outflow-stat {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid #eee5d8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.outflow-label {
+  font-size: 10px;
+}
+
+.outflow-stat strong {
+  font: 500 11px 'DM Mono', monospace;
+  color: var(--rust);
+}
+
+/* PRIORITY TIERS & LAKES */
+.tiers {
+  position: relative;
+  z-index: 3;
+  padding-top: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tier {
+  position: relative;
+  min-height: 165px;
+  padding: 16px 20px 20px;
+  border: 1px dashed #c6b8a4;
+  border-radius: 12px;
+  background: rgba(248, 244, 235, 0.72);
+  backdrop-filter: blur(1.5px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tier.drag-over {
+  background: rgba(241, 235, 220, 0.95);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(66, 124, 141, 0.35);
+}
+
+.tier-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #d9cebe;
+  padding-bottom: 8px;
+}
+
+.tier-index {
+  font: 600 10px 'DM Mono', monospace;
+  color: var(--muted);
+  letter-spacing: 1.2px;
+}
+
+.tier-title {
+  font: 600 14px 'Playfair Display', serif;
+  color: var(--ink);
+  flex: 1;
+}
+
+.tier-state {
+  font: 500 11px 'DM Mono', monospace;
+  color: var(--blue);
+}
+
+.tier-delete {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.tier-delete:hover {
+  color: var(--rust);
+}
+
+.lakes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(20px, 6vw, 70px);
+  flex-wrap: wrap;
+  min-height: 120px;
+  padding: 10px 0;
+}
+
+/* CARTOGRAPHIC HAND-DRAWN LAKE COMPONENT */
+.lake-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  padding: 6px 10px 12px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lake-card:active {
+  cursor: grabbing;
+}
+
+.lake-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 252, 245, 0.5);
+}
+
+.lake-card.dragging {
+  opacity: 0.35;
+}
+
+/* SVG Lake Artwork Container (Lake.svg) */
+.lake-graphic-wrap {
+  position: relative;
+  width: var(--lake-width, 180px);
+  height: var(--lake-height, 115px);
+  display: grid;
+  place-items: center;
+}
+
+.lake-graphic {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(var(--lake-rotation, 0deg));
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 2px 5px rgba(39, 41, 35, 0.10));
+}
+
+.lake-basin-bg {
+  fill: #ebdcc8;
+  stroke: #272923;
+  stroke-width: 1;
+  transition: fill 0.5s ease;
+}
+
+.lake-water-rect {
+  fill: #458296;
+  opacity: 0.88;
+  transition: y 1.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+              height 1.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+              fill 0.6s ease;
+}
+
+/* Achieved / Complete Lake Highlight (Deep Blue #143d6b) */
+.lake-card.lake-achieved .lake-water-rect {
+  fill: var(--deep-blue) !important;
+  opacity: 0.96;
+}
+
+.lake-card.lake-achieved .lake-basin-bg {
+  fill: #dbe4ee;
+}
+
+.lake-crest {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  background: var(--deep-blue);
+  color: #fff9e6;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(20, 61, 107, 0.45);
+  animation: crestPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes crestPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(20, 61, 107, 0.45);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 14px var(--deep-blue-glow);
+  }
+}
+
+/* OUTSIDE LAKE DETAILS: Cartographic Labels */
+.lake-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  width: 100%;
+  max-width: 210px;
+  margin-top: 6px;
+}
+
+.lake-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.lake-name {
+  font: 700 13px 'Playfair Display', serif;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(248, 244, 235, 0.95);
+}
+
+.lake-card.lake-achieved .lake-name {
+  color: var(--deep-blue-dark);
+  font-weight: 800;
+}
+
+.lake-actions {
+  display: inline-flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.lake-card:hover .lake-actions,
+.lake-card:focus-within .lake-actions {
+  opacity: 1;
+}
+
+.lake-actions button {
+  border: 1px solid rgba(216, 206, 189, 0.9);
+  background: rgba(255, 252, 245, 0.95);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lake-actions button:hover {
+  background: #ffffff;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.lake-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lake-amount {
+  font: 500 11px 'DM Mono', monospace;
+  color: #555045;
+}
+
+.lake-status {
+  font: 600 10px 'DM Mono', monospace;
+  color: #427c8d;
+  letter-spacing: 0.3px;
+}
+
+.lake-card.lake-achieved .lake-status {
+  color: var(--deep-blue);
+  font-weight: 700;
+}
+
+.lake-badge {
+  display: inline-block;
+  background: var(--deep-blue);
+  color: #fffaf0;
+  font: 600 9px 'DM Mono', monospace;
+  letter-spacing: 0.8px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(20, 61, 107, 0.3);
+}
+
+.empty-tier {
+  color: #9a907f;
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}
+
+.tier-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  color: #918878;
+  font: 10px 'DM Mono', monospace;
+}
+
+.tier-foot strong {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.tier-foot strong.complete {
+  color: var(--deep-blue);
+  font-weight: 700;
+}
+
+/* Dynamic Tributary Riverbeds & Water Lines */
+.tributary-bank {
+  fill: none;
+  stroke: #272923;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tributary-bed {
+  fill: #efe7d8;
+}
+
+.tributary-water {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+  transition: stroke 0.8s, opacity 0.8s;
+}
+
+.tributary-water.complete {
+  stroke: var(--deep-blue) !important;
+  opacity: 1;
+}
+/* DROP ZONE FOR CREATING NEW TIERS */
+.map-bottom {
+  position: relative;
+  z-index: 3;
+  margin: 26px auto 0;
+  max-width: 580px;
+  min-height: 66px;
+  border: 1px dashed #bcae9a;
+  border-radius: 9px;
+  background: rgba(248, 244, 235, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  transition: 0.2s;
+}
+
+.map-bottom.drag-over {
+  border: 2px dashed var(--rust);
+  background: #f9f0e5;
+}
+
+.drop-plus {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6ded0;
+  color: var(--rust);
+  font-size: 18px;
+}
+
+.map-bottom strong, .map-bottom small {
+  display: block;
+}
+
+.map-bottom strong {
+  font-size: 11px;
+}
+
+.map-bottom small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.text-button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--rust);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.text-button:hover {
+  background: rgba(166, 78, 53, 0.1);
+}
+
+.map-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 25px;
+  padding-top: 14px;
+  border-top: 1px solid #d9cfbe;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-footer strong {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6e685d;
+}
+
+/* BOTTOM TOOLS & ACTIONS */
+.bottom-tools {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px 2px;
+}
+
+.add-goal-button {
+  background: var(--rust);
+  color: #fffaf1;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 12px;
+  box-shadow: 0 3px 8px rgba(138, 68, 44, 0.25);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.add-goal-button:hover {
+  background: var(--rust-dark);
+  transform: translateY(-1px);
+}
+
+.add-goal-button span {
+  font-size: 17px;
+  vertical-align: -1px;
+  margin-right: 5px;
+}
+
+.reset-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reset-button:hover {
+  color: var(--ink);
+}
+
+.saved-indicator {
+  margin-left: auto;
+  color: #8a8579;
+  font: 10px 'DM Mono', monospace;
+}
+
+.saved-indicator i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #6f927c;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.method-note {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #898273;
+  max-width: 780px;
+  margin: 0 0 0 2px;
+}
+
+/* DIALOG STYLES */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0;
+  width: min(420px, calc(100% - 30px));
+  background: var(--paper2);
+  color: var(--ink);
+  box-shadow: 0 20px 80px rgba(51, 39, 25, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(41, 37, 31, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+#goal-form {
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dialog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.close-dialog {
+  border: 0;
+  background: none;
+  font-size: 23px;
+  color: var(--muted);
+}
+
+#goal-form label {
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#goal-form input, #goal-form select {
+  height: 39px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  border-radius: 5px;
+  padding: 0 10px;
+  outline-color: var(--rust);
+  font: 13px 'DM Mono', monospace;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.cancel-button, .confirm-button {
+  border-radius: 5px;
+  padding: 9px 14px;
+  font-size: 11px;
+}
+
+.cancel-button {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.confirm-button {
+  background: var(--rust);
+  color: white;
+  border: 1px solid var(--rust);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 22px 20px;
+  }
+  .heading {
+    min-width: 220px;
+  }
+  .period-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .period-control button {
+    flex: 1;
+    padding: 8px 4px;
+  }
+  main {
+    padding: 20px 15px 40px;
+  }
+  .assumptions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .map-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .map-key {
+    white-space: normal;
+  }
+  .map-landscape {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .source-income {
+    left: 4%;
+  }
+  .source-dam {
+    right: 4%;
+  }
+  .expense-branch.panel {
+    right: 3%;
+    top: 280px;
+    width: 220px;
+  }
+  .tiers {
+    padding-top: 310px;
+  }
+  .lake {
+    --lake-size: 135px;
+  }
+  .river-art {
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 580px) {
+  h1 {
+    font-size: 21px;
+  }
+  .assumptions-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .cashflow-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cashflow-right {
+    white-space: normal;
+  }
+  .map-intro h2 {
+    font-size: 22px;
+  }
+  .map-landscape {
+    min-height: 1100px;
+    padding-top: 40px;
+  }
+  .landscape-source {
+    font-size: 9px;
+    padding: 6px 9px;
+  }
+  .expense-branch.panel {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 280px;
+    margin-bottom: -180px;
+  }
+  .tiers {
+    padding-top: 210px;
+    gap: 18px;
+  }
+  .tier {
+    padding: 12px 10px;
+  }
+  .lakes {
+    gap: 12px;
+  }
+  .lake {
+    --lake-size: 118px;
+    min-width: 90px;
+  }
+  .tier-state {
+    font-size: 9px;
+  }
+  .map-footer {
+    flex-direction: column;
+  }
+  .bottom-tools {
+    flex-wrap: wrap;
+  }
+  .method-note {
+    margin-top: 2px;
+  }
+}
+
+
+/* ==========================================================================
+   VIEW TOGGLE & SIMPLE VIEW THEME
+   ========================================================================== */
+
+.view-toggle {
+  display: inline-flex;
+  background: rgba(220, 210, 195, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.view-toggle button {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font: 600 11px 'DM Mono', monospace;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-toggle button:hover {
+  color: var(--ink);
+}
+
+.view-toggle button.active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --- SIMPLE VIEW (DEFAULT) OVERRIDES --- */
+body.theme-simple {
+  background-color: #f6f3ee;
+}
+
+body.theme-simple .river-art,
+body.theme-simple .map-mountains,
+body.theme-simple .map-dam,
+body.theme-simple .map-trees,
+body.theme-simple .map-bridge,
+body.theme-simple .landscape-source {
+  display: none !important;
+}
+
+body.theme-simple .map-shell {
+  background: #ffffff;
+  border: 1px solid #e0d7c8;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+body.theme-simple .map-landscape {
+  background: transparent !important;
+  min-height: auto;
+  padding: 24px 28px 36px;
+}
+
+body.theme-simple .expense-branch.panel {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100%;
+  margin-bottom: 24px;
+  background: #faf7f2;
+  border: 1px solid #e4ddd2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+}
+
+body.theme-simple .expense-branch-header {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+body.theme-simple .expenses-input {
+  min-width: 200px;
+}
+
+body.theme-simple .outflow-stat {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  gap: 12px;
+}
+
+body.theme-simple .tiers {
+  padding-top: 0 !important;
+  gap: 20px;
+}
+
+body.theme-simple .tier {
+  background: #fdfbf7;
+  border: 1px solid #e6ded3;
+  border-radius: 10px;
+  padding: 16px 20px;
+  min-height: auto;
+}
+
+body.theme-simple .lakes {
+  gap: 16px;
+  padding: 12px 0 6px;
+  min-height: auto;
+  justify-content: flex-start;
+}
+
+/* --- SIMPLE GOAL CARD --- */
+.simple-goal-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #ded6c9;
+  border-radius: 8px;
+  padding: 14px 16px;
+  width: 240px;
+  cursor: grab;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-goal-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.simple-goal-card:active {
+  cursor: grabbing;
+}
+
+.simple-goal-card.dragging {
+  opacity: 0.35;
+}
+
+.simple-goal-card.goal-achieved {
+  border-color: var(--deep-blue);
+  background: #f7fafc;
+}
+
+.simple-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.simple-goal-name {
+  font: 700 14px 'Playfair Display', serif;
+  color: var(--ink);
+}
+
+.simple-goal-card.goal-achieved .simple-goal-name {
+  color: var(--deep-blue-dark);
+}
+
+.simple-goal-amount {
+  font: 600 12px 'DM Mono', monospace;
+  color: #555045;
+  margin-bottom: 10px;
+}
+
+.simple-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #eee8df;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.simple-progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.simple-goal-card.goal-achieved .simple-progress-fill {
+  background: var(--deep-blue);
+}
+
+.simple-goal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 10px 'DM Mono', monospace;
+}
+
+.simple-goal-status {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.simple-goal-card.goal-achieved .simple-goal-status {
+  color: var(--deep-blue);
+  font-weight: 700;
+}
