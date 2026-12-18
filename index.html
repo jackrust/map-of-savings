@@ -45,14 +45,14 @@
             <span class="input-symbol mountain-symbol" title="Mountain Source" aria-hidden="true">&#x25B2;&#x25B2;</span>
             <span>Income <small id="income-period-label">take-home, per year</small></span>
           </span>
-          <div class="input-wrap"><span>$</span><input id="income" type="number" min="0" step="100" value="100000" inputmode="decimal"></div>
+          <div class="input-wrap"><span>$</span><input id="income" type="number" min="0" step="1" value="100000" inputmode="numeric"></div>
         </label>
         <label class="money-input starting-savings-input">
           <span class="input-label-row">
             <span class="input-symbol dam-symbol" title="Reservoir Dam" aria-hidden="true">&#x26B2;</span>
             <span>Starting Savings <small>one-off initial amount</small></span>
           </span>
-          <div class="input-wrap"><span>$</span><input id="starting-savings" type="number" min="0" step="100" value="20000" inputmode="decimal"></div>
+          <div class="input-wrap"><span>$</span><input id="starting-savings" type="number" min="0" step="1" value="20000" inputmode="numeric"></div>
         </label>
         <label class="money-input horizon-input">
           <span class="input-label-row">
@@ -177,7 +177,7 @@
           </div>
           <label class="money-input expenses-input">
             <span class="expenses-title">Expenses <small id="expenses-period-label">average, per year</small></span>
-            <div class="input-wrap"><span>$</span><input id="expenses" type="number" min="0" step="100" value="50000" inputmode="decimal"></div>
+            <div class="input-wrap"><span>$</span><input id="expenses" type="number" min="0" step="1" value="50000" inputmode="numeric"></div>
           </label>
           <div class="outflow-stat">
             <span class="outflow-label">Diverted to the Sea of Spending:</span>
@@ -213,7 +213,7 @@
     <form method="dialog" id="goal-form">
       <div class="dialog-top"><span class="section-kicker" id="dialog-title">NEW SAVINGS GOAL</span><button class="close-dialog" value="cancel" aria-label="Close">&times;</button></div>
       <label>Goal name<input id="new-goal-name" maxlength="40" placeholder="e.g. Family holiday" required></label>
-      <label>Target amount<input id="new-goal-amount" type="number" min="1" step="100" placeholder="30000" required></label>
+      <label>Target amount<input id="new-goal-amount" type="number" min="1" step="1" placeholder="30000" inputmode="numeric" required></label>
       <label>Priority tier<select id="new-goal-tier"></select></label>
       <div class="dialog-actions"><button class="cancel-button" value="cancel">Cancel</button><button class="confirm-button" id="create-goal" value="default">Add goal</button></div>
     </form>
