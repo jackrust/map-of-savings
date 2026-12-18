@@ -715,33 +715,64 @@ main {
 
 .lake-actions {
   display: inline-flex;
-  gap: 3px;
-  opacity: 0;
+  gap: 4px;
+  align-items: center;
   transition: opacity 0.15s ease;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.lake-card .lake-actions {
+  opacity: 0;
 }
 
 .lake-card:hover .lake-actions,
-.lake-card:focus-within .lake-actions {
-  opacity: 1;
+.lake-card:focus-within .lake-actions,
+.simple-goal-card .lake-actions {
+  opacity: 1 !important;
+}
+
+@media (hover: none), (max-width: 680px) {
+  .lake-actions {
+    opacity: 1 !important;
+  }
 }
 
 .lake-actions button {
   border: 1px solid rgba(216, 206, 189, 0.9);
   background: rgba(255, 252, 245, 0.95);
   border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  font-size: 10px;
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
   line-height: 1;
   color: var(--ink);
   cursor: pointer;
   display: grid;
   place-items: center;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
+  pointer-events: auto;
 }
 
-.lake-actions button:hover {
-  background: #ffffff;
+.simple-goal-card .lake-actions button {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  background: #fdfaf4;
+  border: 1px solid #dcd4c6;
+  color: #665f54;
+}
+
+.lake-actions button.remove-goal:hover,
+.simple-goal-card .lake-actions button.remove-goal:hover {
+  background: #fdf0f0;
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.lake-actions button.edit-goal:hover,
+.simple-goal-card .lake-actions button.edit-goal:hover {
+  background: #eef6f9;
   border-color: var(--blue);
   color: var(--blue);
 }

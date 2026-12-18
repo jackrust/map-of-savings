@@ -361,9 +361,9 @@ let state = loadState();
             <div class="lake-info">
               <div class="lake-title-row">
                 <span class="lake-name">${escapeHtml(goal.name)}</span>
-                <div class="lake-actions">
-                  <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
-                  <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
+                <div class="lake-actions" draggable="false">
+                  <button type="button" class="edit-goal" draggable="false" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
+                  <button type="button" class="remove-goal" draggable="false" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
                 </div>
               </div>
               <div class="lake-meta">
@@ -380,9 +380,9 @@ let state = loadState();
           lake.innerHTML = `
             <div class="simple-goal-header">
               <span class="simple-goal-name">${escapeHtml(goal.name)}</span>
-              <div class="lake-actions">
-                <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
-                <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
+              <div class="lake-actions" draggable="false">
+                <button type="button" class="edit-goal" draggable="false" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
+                <button type="button" class="remove-goal" draggable="false" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
               </div>
             </div>
             <div class="simple-goal-amount">${money(goal.amount)} target</div>
@@ -399,6 +399,10 @@ let state = loadState();
         }
 
         lake.addEventListener("dragstart", e => {
+          if (e.target.closest(".lake-actions")) {
+            e.preventDefault();
+            return;
+          }
           e.dataTransfer.setData("text/plain", goal.id);
           e.dataTransfer.effectAllowed = "move";
           lake.classList.add("dragging");
@@ -408,15 +412,23 @@ let state = loadState();
           lake.classList.remove("dragging");
         });
 
-        lake.querySelector(".remove-goal").addEventListener("click", e => {
-          e.stopPropagation();
-          removeGoal(goal.id);
-        });
+        const remBtn = lake.querySelector(".remove-goal");
+        if (remBtn) {
+          remBtn.addEventListener("click", e => {
+            e.preventDefault();
+            e.stopPropagation();
+            removeGoal(goal.id);
+          });
+        }
 
-        lake.querySelector(".edit-goal").addEventListener("click", e => {
-          e.stopPropagation();
-          editGoal(goal.id);
-        });
+        const edBtn = lake.querySelector(".edit-goal");
+        if (edBtn) {
+          edBtn.addEventListener("click", e => {
+            e.preventDefault();
+            e.stopPropagation();
+            editGoal(goal.id);
+          });
+        }
 
         lakes.appendChild(lake);
       });
@@ -628,30 +640,16 @@ let state = loadState();
     commit();
   }
 
+  let editingGoalId = null;
+
   function editGoal(id) {
-    const goal = state.tiers
-      .flatMap(t => t.goals)
-      .find(g => g.id === id);
-
-    if (!goal) return;
-
-    const name = prompt("Goal name", goal.name);
-    if (name === null) return;
-
-    const amount = prompt("Target amount ($)", goal.amount);
-    if (amount === null) return;
-
-    if (!name.trim() || !(Number(amount) > 0)) {
-      alert("Enter a name and a target amount greater than zero.");
-      return;
-    }
-
-    goal.name = name.trim();
-    goal.amount = Number(amount);
-    commit();
+    openDialog(id);
   }
 
-  function openDialog() {
+  function openDialog(goalId = null) {
+    editingGoalId = goalId;
+    const dialogTitle = $("dialog-title");
+    const confirmBtn = $("create-goal");
     const select = $("new-goal-tier");
     select.innerHTML = "";
 
@@ -667,6 +665,33 @@ let state = loadState();
     opt.textContent = "+ Create a new tier";
     select.appendChild(opt);
 
+    if (goalId) {
+      let currentTierId = null;
+      let goal = null;
+      for (const t of state.tiers) {
+        const found = t.goals.find(g => g.id === goalId);
+        if (found) {
+          goal = found;
+          currentTierId = t.id;
+          break;
+        }
+      }
+
+      if (goal) {
+        if (dialogTitle) dialogTitle.textContent = "EDIT SAVINGS GOAL";
+        if (confirmBtn) confirmBtn.textContent = "Save changes";
+        $("new-goal-name").value = goal.name;
+        $("new-goal-amount").value = goal.amount;
+        select.value = currentTierId;
+      }
+    } else {
+      if (dialogTitle) dialogTitle.textContent = "NEW SAVINGS GOAL";
+      if (confirmBtn) confirmBtn.textContent = "Add goal";
+      $("new-goal-name").value = "";
+      $("new-goal-amount").value = "";
+      if (state.tiers[0]) select.value = state.tiers[0].id;
+    }
+
     $("goal-dialog").showModal();
     $("new-goal-name").focus();
   }
@@ -679,7 +704,7 @@ let state = loadState();
     commit();
   }
 
-  // Add goal modal form
+  // Add/Edit goal modal form
   $("goal-form").addEventListener("submit", e => {
     e.preventDefault();
 
@@ -689,24 +714,60 @@ let state = loadState();
 
     if (!name || !(amount > 0)) return;
 
-    if (tierId === "__new") {
-      addTier();
-      state.tiers[state.tiers.length - 1].goals.push({
-        id: uid(),
-        name,
-        amount
-      });
+    if (editingGoalId) {
+      let oldTier = null;
+      let goal = null;
+      for (const t of state.tiers) {
+        const idx = t.goals.findIndex(g => g.id === editingGoalId);
+        if (idx !== -1) {
+          goal = t.goals[idx];
+          oldTier = t;
+          if (tierId !== t.id) {
+            t.goals.splice(idx, 1);
+          }
+          break;
+        }
+      }
+
+      if (goal) {
+        goal.name = name;
+        goal.amount = amount;
+        if (oldTier && tierId !== oldTier.id) {
+          if (tierId === "__new") {
+            addTier();
+            state.tiers[state.tiers.length - 1].goals.push(goal);
+          } else {
+            state.tiers.find(t => t.id === tierId)?.goals.push(goal);
+          }
+          state.tiers = state.tiers.filter((t, i) => t.goals.length || i === 0);
+        }
+      }
+      editingGoalId = null;
     } else {
-      state.tiers.find(t => t.id === tierId)?.goals.push({
-        id: uid(),
-        name,
-        amount
-      });
+      if (tierId === "__new") {
+        addTier();
+        state.tiers[state.tiers.length - 1].goals.push({
+          id: uid(),
+          name,
+          amount
+        });
+      } else {
+        state.tiers.find(t => t.id === tierId)?.goals.push({
+          id: uid(),
+          name,
+          amount
+        });
+      }
     }
 
     $("goal-dialog").close();
     $("goal-form").reset();
     commit();
+  });
+
+  $("goal-dialog").addEventListener("close", () => {
+    editingGoalId = null;
+    $("goal-form").reset();
   });
 
   // Financial inputs event listeners: trigger recalculation on every input keystroke
