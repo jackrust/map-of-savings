@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -42,21 +42,21 @@
       <div class="inputs-grid assumptions-grid">
         <label class="money-input income-input">
           <span class="input-label-row">
-            <span class="input-symbol mountain-symbol" title="Mountain Source" aria-hidden="true">â–²â–²</span>
+            <span class="input-symbol mountain-symbol" title="Mountain Source" aria-hidden="true">&#x25B2;&#x25B2;</span>
             <span>Income <small id="income-period-label">take-home, per year</small></span>
           </span>
           <div class="input-wrap"><span>$</span><input id="income" type="number" min="0" step="100" value="100000" inputmode="decimal"></div>
         </label>
         <label class="money-input starting-savings-input">
           <span class="input-label-row">
-            <span class="input-symbol dam-symbol" title="Reservoir Dam" aria-hidden="true">â˜²</span>
+            <span class="input-symbol dam-symbol" title="Reservoir Dam" aria-hidden="true">&#x26B2;</span>
             <span>Starting Savings <small>one-off initial amount</small></span>
           </span>
           <div class="input-wrap"><span>$</span><input id="starting-savings" type="number" min="0" step="100" value="20000" inputmode="decimal"></div>
         </label>
         <label class="money-input horizon-input">
           <span class="input-label-row">
-            <span class="input-symbol horizon-symbol" title="Planning Horizon" aria-hidden="true">â³</span>
+            <span class="input-symbol horizon-symbol" title="Planning Horizon" aria-hidden="true">&#x23F3;</span>
             <span>Planning horizon <small>years into the future</small></span>
           </span>
           <div class="input-wrap years-wrap"><input id="years" type="number" min="1" max="80" step="1" value="10"><span>years</span></div>
@@ -85,13 +85,13 @@
       <div class="map-landscape">
         <!-- Source Callouts positioned at the top of the landscape -->
         <div class="landscape-source source-income">
-          <span class="source-tag">SOURCE I Â· MOUNTAIN SPRING</span>
+          <span class="source-tag">SOURCE I &middot; MOUNTAIN SPRING</span>
           <span class="source-name">Income Flow</span>
           <strong id="source-income-amount">$100,000 / yr</strong>
         </div>
 
         <div class="landscape-source source-dam">
-          <span class="source-tag">SOURCE II Â· RESERVOIR DAM</span>
+          <span class="source-tag">SOURCE II &middot; RESERVOIR DAM</span>
           <span class="source-name">Starting Savings</span>
           <strong id="source-dam-amount">$20,000</strong>
           <small class="source-sub">one-off reserve</small>
@@ -172,7 +172,7 @@
         <!-- Expenses Outflow Panel positioned right alongside the outflow river -->
         <div class="expense-branch panel" id="expense-card" style="top: 300px;">
           <div class="expense-branch-header">
-            <span class="branch-tag">OUTFLOW RIVER âž”</span>
+            <span class="branch-tag">OUTFLOW RIVER &#x2794;</span>
             <span class="sea-title">Everyday Expenses</span>
           </div>
           <label class="money-input expenses-input">
@@ -189,9 +189,9 @@
         <div class="tiers" id="tiers"></div>
 
         <div class="map-bottom" id="drop-zone">
-          <span class="drop-plus">ï¼‹</span>
+          <span class="drop-plus">+</span>
           <span><strong>New tier</strong><small>Drop a goal here to give it a new priority level</small></span>
-          <button id="add-tier" class="text-button">ï¼‹ Add tier</button>
+          <button id="add-tier" class="text-button">+ Add tier</button>
         </div>
 
         <div class="map-footer">
@@ -202,16 +202,16 @@
     </section>
 
     <section class="bottom-tools">
-      <button class="add-goal-button" id="add-goal"><span>ï¼‹</span> Add a savings goal</button>
+      <button class="add-goal-button" id="add-goal"><span>+</span> Add a savings goal</button>
       <button class="reset-button" id="reset">Reset example</button>
       <span class="saved-indicator" id="saved-indicator"><i></i> Saved in this browser</span>
     </section>
-    <p class="method-note">Formula: Money flowing towards savings goals = [Starting Savings] + [Planning Horizon (years)] Ã— ([Income] - [Expenses]). All per-period rates are converted dynamically according to the active focus period.</p>
+    <p class="method-note">Formula: Money flowing towards savings goals = [Starting Savings] + [Planning Horizon (years)] &times; ([Income] - [Expenses]). All per-period rates are converted dynamically according to the active focus period.</p>
   </main>
 
   <dialog id="goal-dialog">
     <form method="dialog" id="goal-form">
-      <div class="dialog-top"><span class="section-kicker">NEW SAVINGS GOAL</span><button class="close-dialog" value="cancel" aria-label="Close">Ã—</button></div>
+      <div class="dialog-top"><span class="section-kicker">NEW SAVINGS GOAL</span><button class="close-dialog" value="cancel" aria-label="Close">&times;</button></div>
       <label>Goal name<input id="new-goal-name" maxlength="40" placeholder="e.g. Family holiday" required></label>
       <label>Target amount<input id="new-goal-amount" type="number" min="1" step="100" placeholder="30000" required></label>
       <label>Priority tier<select id="new-goal-tier"></select></label>

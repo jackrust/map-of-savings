@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
 
 :root {
   --paper: #f2ecdf;
@@ -1136,8 +1136,8 @@ dialog::backdrop {
     font-size: 22px;
   }
   .map-landscape {
-    min-height: 1100px;
-    padding-top: 40px;
+    min-height: auto;
+    padding-top: 20px;
   }
   .landscape-source {
     font-size: 9px;
@@ -1157,9 +1157,11 @@ dialog::backdrop {
   }
   .tier {
     padding: 12px 10px;
+    min-height: auto;
   }
   .lakes {
     gap: 12px;
+    min-height: auto;
   }
   .lake {
     --lake-size: 118px;
@@ -1219,6 +1221,10 @@ body.theme-simple {
   background-color: #f6f3ee;
 }
 
+body.theme-simple .input-symbol {
+  display: none !important;
+}
+
 body.theme-simple .river-art,
 body.theme-simple .map-mountains,
 body.theme-simple .map-dam,
@@ -1237,15 +1243,15 @@ body.theme-simple .map-shell {
 
 body.theme-simple .map-landscape {
   background: transparent !important;
-  min-height: auto;
-  padding: 24px 28px 36px;
+  min-height: auto !important;
+  padding: 24px 28px 32px !important;
 }
 
 body.theme-simple .expense-branch.panel {
   position: static !important;
   width: 100% !important;
   max-width: 100%;
-  margin-bottom: 24px;
+  margin: 0 0 20px 0 !important;
   background: #faf7f2;
   border: 1px solid #e4ddd2;
   box-shadow: 0 2px 8px rgba(0,0,0,0.02);
@@ -1254,7 +1260,7 @@ body.theme-simple .expense-branch.panel {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  padding: 16px 20px;
+  padding: 14px 18px;
 }
 
 body.theme-simple .expense-branch-header {
@@ -1264,7 +1270,7 @@ body.theme-simple .expense-branch-header {
 }
 
 body.theme-simple .expenses-input {
-  min-width: 200px;
+  min-width: 180px;
 }
 
 body.theme-simple .outflow-stat {
@@ -1276,22 +1282,34 @@ body.theme-simple .outflow-stat {
 
 body.theme-simple .tiers {
   padding-top: 0 !important;
-  gap: 20px;
+  gap: 16px;
 }
 
 body.theme-simple .tier {
   background: #fdfbf7;
   border: 1px solid #e6ded3;
   border-radius: 10px;
-  padding: 16px 20px;
-  min-height: auto;
+  padding: 14px 18px 16px;
+  min-height: auto !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+}
+
+body.theme-simple .tier-head {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
 }
 
 body.theme-simple .lakes {
-  gap: 16px;
-  padding: 12px 0 6px;
-  min-height: auto;
+  gap: 12px;
+  padding: 4px 0 6px;
+  min-height: auto !important;
   justify-content: flex-start;
+}
+
+body.theme-simple .tier-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #ece5d9;
 }
 
 /* --- SIMPLE GOAL CARD --- */
@@ -1300,7 +1318,7 @@ body.theme-simple .lakes {
   background: #ffffff;
   border: 1px solid #ded6c9;
   border-radius: 8px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   width: 240px;
   cursor: grab;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
@@ -1347,7 +1365,7 @@ body.theme-simple .lakes {
 .simple-goal-amount {
   font: 600 12px 'DM Mono', monospace;
   color: #555045;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .simple-progress-bar {
@@ -1356,7 +1374,7 @@ body.theme-simple .lakes {
   background: #eee8df;
   border-radius: 4px;
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .simple-progress-fill {
@@ -1385,4 +1403,88 @@ body.theme-simple .lakes {
 .simple-goal-card.goal-achieved .simple-goal-status {
   color: var(--deep-blue);
   font-weight: 700;
+}
+
+/* --- MOBILE RESPONSIVE TIER OVERRIDES FOR SIMPLE VIEW --- */
+@media (max-width: 680px) {
+  body.theme-simple .map-landscape {
+    min-height: auto !important;
+    padding: 14px 12px 20px !important;
+  }
+
+  body.theme-simple .expense-branch.panel {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 14px 0 !important;
+    padding: 12px 14px !important;
+    gap: 10px;
+  }
+
+  body.theme-simple .tiers {
+    padding-top: 0 !important;
+    gap: 12px !important;
+  }
+
+  body.theme-simple .tier {
+    padding: 10px 12px 12px !important;
+    min-height: auto !important;
+    border-radius: 8px;
+  }
+
+  body.theme-simple .tier-head {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+
+  body.theme-simple .tier-title {
+    font-size: 13px;
+  }
+
+  body.theme-simple .tier-state {
+    font-size: 10px;
+  }
+
+  body.theme-simple .lakes {
+    gap: 8px !important;
+    padding: 2px 0 4px !important;
+    min-height: auto !important;
+  }
+
+  body.theme-simple .simple-goal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+  }
+
+  body.theme-simple .simple-goal-amount {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  body.theme-simple .simple-progress-bar {
+    height: 6px;
+    margin-bottom: 6px;
+  }
+
+  body.theme-simple .simple-goal-footer {
+    font-size: 9px;
+  }
+
+  body.theme-simple .empty-tier {
+    padding: 10px 6px !important;
+    font-size: 11px;
+  }
+
+  body.theme-simple .map-bottom {
+    margin-top: 12px !important;
+    padding: 10px 12px !important;
+  }
+
+  body.theme-simple .map-footer {
+    margin-top: 12px !important;
+    padding: 10px 12px !important;
+    font-size: 11px;
+  }
 }

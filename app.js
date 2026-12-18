@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const STORAGE_KEY = "savings-goals-map-v1";
 
   const periods = {
@@ -241,7 +241,7 @@ let state = loadState();
         cashflowStatus.innerHTML = `Total pool towards goals: <strong>${money(totalAvailable)}</strong> over ${years} years`;
       } else {
         const deficit = Math.abs(annualNet);
-        cashflowStatus.innerHTML = `Expenses exceed income by <strong class="cashflow-deficit">${money(deficit)} / yr</strong> · Depletes reserve`;
+        cashflowStatus.innerHTML = `Expenses exceed income by <strong class="cashflow-deficit">${money(deficit)} / yr</strong> \u00B7 Depletes reserve`;
       }
     }
 
@@ -275,7 +275,7 @@ let state = loadState();
 
     if (journeyEl) {
       journeyEl.textContent = totalGoals
-        ? `${done} of ${totalGoals} goals reached · ${money(remaining)} of funding unallocated`
+        ? `${done} of ${totalGoals} goals reached \u00B7 ${money(remaining)} of funding unallocated`
         : "Add a goal to begin your journey.";
     }
 
@@ -296,14 +296,14 @@ let state = loadState();
             ${idx === 0 ? "First priorities" : idx === 1 ? "Next on the horizon" : "Further down the river"}
           </span>
           <span class="tier-state">
-            ${tierResult.complete ? "✓ COMPLETE" : tier.goals.length ? `${money(tierResult.total)} target` : "EMPTY TIER"}
+            ${tierResult.complete ? "\u2713 COMPLETE" : tier.goals.length ? `${money(tierResult.total)} target` : "EMPTY TIER"}
           </span>
-          ${state.tiers.length > 1 ? '<button class="tier-delete" title="Remove empty tier" aria-label="Remove tier">×</button>' : ""}
+          ${state.tiers.length > 1 ? '<button class="tier-delete" title="Remove empty tier" aria-label="Remove tier">\u00D7</button>' : ""}
         </div>
         <div class="lakes"></div>
         <div class="tier-foot">
           <span>${tier.goals.length} ${tier.goals.length === 1 ? "LAKE" : "LAKES"}</span>
-          <strong>${tierResult.complete ? "ALL GOALS FUNDED" : `TIER TARGET · ${money(tierResult.total)}`}</strong>
+          <strong>${tierResult.complete ? "ALL GOALS FUNDED" : `TIER TARGET \u00B7 ${money(tierResult.total)}`}</strong>
         </div>
       `;
 
@@ -356,20 +356,20 @@ let state = loadState();
                 </g>
                 <use href="#tolkien-lake" />
               </svg>
-              ${r.complete ? '<div class="lake-crest" title="Goal reached!">★</div>' : ''}
+              ${r.complete ? '<div class="lake-crest" title="Goal reached!">\u2605</div>' : ''}
             </div>
             <div class="lake-info">
               <div class="lake-title-row">
                 <span class="lake-name">${escapeHtml(goal.name)}</span>
                 <div class="lake-actions">
-                  <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">✎</button>
-                  <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">×</button>
+                  <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
+                  <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
                 </div>
               </div>
               <div class="lake-meta">
                 <span class="lake-amount">${money(goal.amount)}</span>
                 <span class="lake-status ${r.complete ? 'status-complete' : ''}">
-                  ${r.complete ? '<span class="lake-badge">★ REACHED</span>' : `${Math.round(r.pct)}% FUNDED`}
+                  ${r.complete ? '<span class="lake-badge">\u2605 REACHED</span>' : `${Math.round(r.pct)}% FUNDED`}
                 </span>
               </div>
             </div>
@@ -381,8 +381,8 @@ let state = loadState();
             <div class="simple-goal-header">
               <span class="simple-goal-name">${escapeHtml(goal.name)}</span>
               <div class="lake-actions">
-                <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">✎</button>
-                <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">×</button>
+                <button class="edit-goal" title="Edit goal" aria-label="Edit ${escapeHtml(goal.name)}">\u270E</button>
+                <button class="remove-goal" title="Remove goal" aria-label="Remove ${escapeHtml(goal.name)}">\u00D7</button>
               </div>
             </div>
             <div class="simple-goal-amount">${money(goal.amount)} target</div>
@@ -391,7 +391,7 @@ let state = loadState();
             </div>
             <div class="simple-goal-footer">
               <span class="simple-goal-status">
-                ${r.complete ? '<span class="lake-badge">★ REACHED</span>' : `${money(r.funded)} funded`}
+                ${r.complete ? '<span class="lake-badge">\u2605 REACHED</span>' : `${money(r.funded)} funded`}
               </span>
               <span class="simple-goal-percent">${Math.round(r.pct)}%</span>
             </div>
@@ -664,7 +664,7 @@ let state = loadState();
 
     const opt = document.createElement("option");
     opt.value = "__new";
-    opt.textContent = "＋ Create a new tier";
+    opt.textContent = "+ Create a new tier";
     select.appendChild(opt);
 
     $("goal-dialog").showModal();
